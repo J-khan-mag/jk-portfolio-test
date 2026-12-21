@@ -633,6 +633,17 @@ export const PROJECTS: Project[] = [
   },
   // ────────────────────────────────  G  COMPETITIONS & EXPERIMENTAL  ────────────────────────────────
   {
+    id: 'mep-systems-model',
+    title: 'Mansion MEP Systems Model',
+    location: 'Keturah Resort, Dubai, UAE',
+    level: 'M',
+    typology: 'AI tool — federated MEP model',
+    scope: ['Concept & build', 'Federated 3D model', 'System-by-system views', 'Drawing & standards index'],
+    text:
+      'The services of a mansion drawn as a skeleton: nine systems and 31,484 model elements — electrical, HVAC, drainage, fire fighting, water supply, ELV, pool, gas and security — lifted out of 103 drawing sheets into one model that can be turned, cut by level from basement to roof, and pulled apart floor by floor. The building fades away to leave only what runs inside its walls, so a clash or a routing question is seen in the round rather than hunted across sheets.',
+    images: IMG['mep-model'],
+  },
+  {
     id: 'catalogue-library',
     title: 'Catalogue Library',
     location: 'Keturah, Dubai, UAE',

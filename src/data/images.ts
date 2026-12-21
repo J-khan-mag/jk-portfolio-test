@@ -259,4 +259,7 @@ export const IMG: Record<string, Img[]> = {
   "catalogue-library": [
     { src: "/img/catalogue-library.webp", sm: "/img/catalogue-library@1200.webp", w: 1548, h: 560, blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUAAcAPu1iqU2ppaQiMAgBMB2JYwCdIE3J/gKIinfn+N4KB6ywAP3V+uuW0bxV3q47UcgexC5xVqKkIN8fDWggGQXBL5xK6eQHNqx1qTUdIzPJjHyQc1kcmn78zUsIAAA=" },
   ],
+  "mep-model": [
+    { src: "/img/mep-model.webp", sm: "/img/mep-model@1200.webp", w: 2000, h: 1057, blur: "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JaQAATBPNTev79q+O8gAA9kfRPYIM/YKjX/5EkThfc3rG0QZ2GbQH2r7JKiufbs1xcEXJqX8eGpPF2tf6ibfSSg6I/8ckkH+dVfy+xjPll64sj7NDGv1lg8AAAA==" },
+  ],
 };
