@@ -199,7 +199,6 @@ export default function Elevation({
   const entering = stage !== 'flat';
   const [active, setActive] = useState<LevelKey>(LEVELS[0].key);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
-  const [hovering, setHovering] = useState(false);
   const [hot, setHot] = useState<string | null>(null);
   const [through, setThrough] = useState<Record<string, number>>({});
   // the cloud level above the roof: closed until someone goes up to it
@@ -232,11 +231,7 @@ export default function Elevation({
   }, [stage, onSettled]);
   const progressRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
-  const cursorRef = useRef<HTMLDivElement>(null);
   const heroPlateRef = useRef<HTMLDivElement>(null);
-  const targetRef = useRef({ x: 0, y: 0 });
-  const posRef = useRef({ x: 0, y: 0 });
-  const seenRef = useRef(false);
 
   const entries: Entry[] = useMemo(() => PROJECTS.map((p, i) => ({ p, n: i + 1 })), []);
   const byLevel = useMemo(() => {
@@ -332,43 +327,6 @@ export default function Elevation({
     return () => io.disconnect();
   }, []);
 
-  /* ── the tag that rides with the pointer over a plate ──
-     Position is written straight to the node on its own frame loop and eased
-     towards the pointer, so entering a new card never makes it jump across
-     the screen from wherever it was left. */
-  useEffect(() => {
-    // the tag is hidden until the page has landed; no need to chase the
-    // pointer before then
-    if (!live) return;
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    let raf = 0;
-    const onMove = (e: MouseEvent) => {
-      targetRef.current.x = e.clientX;
-      targetRef.current.y = e.clientY;
-      if (!seenRef.current) {
-        seenRef.current = true;
-        posRef.current.x = e.clientX;
-        posRef.current.y = e.clientY;
-      }
-    };
-    const loop = () => {
-      const p = posRef.current;
-      const t = targetRef.current;
-      p.x += (t.x - p.x) * 0.2;
-      p.y += (t.y - p.y) * 0.2;
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    raf = requestAnimationFrame(loop);
-    return () => {
-      window.removeEventListener('mousemove', onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, [live]);
-
   const goToLevel = useCallback((k: LevelKey) => {
     if (k === 'AI') {
       setCloudSeen(true);
@@ -408,11 +366,9 @@ export default function Elevation({
 
   const openAt = useCallback((n: number) => setOpenIdx(n), []);
   const onCardEnter = useCallback((id: string) => {
-    setHovering(true);
     setHot(id);
   }, []);
   const onCardLeave = useCallback((id: string) => {
-    setHovering(false);
     setHot((h) => (h === id ? null : h));
   }, []);
   const registerGroup = useCallback((key: LevelKey, el: HTMLElement | null) => {
@@ -461,11 +417,6 @@ export default function Elevation({
         <span ref={progressRef} />
       </div>
 
-      <div ref={cursorRef} className="cursor-tag" aria-hidden>
-        <span className={`cursor-tag-in${hovering ? ' on' : ''}`}>
-          <span className="label">Open</span>
-        </span>
-      </div>
 
       <div className="elev-topbar">
         <div className="brand">

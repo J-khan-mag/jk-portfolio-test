@@ -5,7 +5,7 @@ import '../wisp.css';
  * The pointer, as a wisp: a small bright core, two motes circling it, and a
  * wide soft light that falls on whatever is underneath.
  *
- * The core keeps close to the hand; the light trails a little behind it, so
+ * The core sits exactly on the hand; the light trails a little behind it, so
  * moving across the page reads as carrying a lamp rather than dragging a dot.
  * Positions are written straight to the nodes on a frame loop that only runs
  * while something is still moving.
@@ -27,25 +27,31 @@ export default function Wisp() {
     document.documentElement.classList.add('wisp');
 
     const target = { x: -100, y: -100 };
-    const c = { x: -100, y: -100 };
     const h = { x: -100, y: -100 };
     let raf = 0;
     let seen = false;
+    let under: Element | null = null;
 
-    const frame = () => {
+    /* The core sits exactly on the pointer: any easing there reads as lag.
+       Only the wide light trails, and it does so by elapsed time rather than
+       per frame, so it moves the same on a 60Hz screen as on a 144Hz one and
+       does not lurch when a frame is late. */
+    const TRAIL_MS = 120;
+    let last = 0;
+    const frame = (now: number) => {
       raf = 0;
-      const ck = calm ? 1 : 0.34;
-      const hk = calm ? 1 : 0.11;
-      c.x += (target.x - c.x) * ck;
-      c.y += (target.y - c.y) * ck;
-      h.x += (target.x - h.x) * hk;
-      h.y += (target.y - h.y) * hk;
-      core.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0)`;
-      halo.style.transform = `translate3d(${h.x.toFixed(1)}px, ${h.y.toFixed(1)}px, 0)`;
-      const moving =
-        Math.abs(target.x - h.x) > 0.2 || Math.abs(target.y - h.y) > 0.2 ||
-        Math.abs(target.x - c.x) > 0.2 || Math.abs(target.y - c.y) > 0.2;
-      if (moving) raf = requestAnimationFrame(frame);
+      const dt = last ? Math.min(now - last, 64) : 16;
+      last = now;
+      const k = calm ? 1 : 1 - Math.exp(-dt / TRAIL_MS);
+      h.x += (target.x - h.x) * k;
+      h.y += (target.y - h.y) * k;
+      core.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
+      halo.style.transform = `translate3d(${h.x.toFixed(2)}px, ${h.y.toFixed(2)}px, 0)`;
+      if (Math.abs(target.x - h.x) > 0.1 || Math.abs(target.y - h.y) > 0.1) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        last = 0;
+      }
     };
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame);
@@ -58,13 +64,17 @@ export default function Wisp() {
       if (!seen) {
         // arrive where the hand is, rather than flying in from a corner
         seen = true;
-        c.x = h.x = e.clientX;
-        c.y = h.y = e.clientY;
+        h.x = e.clientX;
+        h.y = e.clientY;
         root.classList.add('on');
       }
-      // it swells over anything that can be pressed
+      // it swells over anything that can be pressed; looked up only when the
+      // element under the pointer changes, not on every move
       const el = e.target as Element | null;
-      root.classList.toggle('near', !!el?.closest?.('a, button, [role="button"], input, select, textarea, label'));
+      if (el !== under) {
+        under = el;
+        root.classList.toggle('near', !!el?.closest?.('a, button, [role="button"], input, select, textarea, label'));
+      }
       kick();
     };
     const onDown = () => root.classList.add('down');

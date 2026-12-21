@@ -31,43 +31,6 @@
   will-change: transform;
 }
 
-/* ---------- cursor tag ---------- */
-
-.cursor-tag {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 70;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* the outer node follows the pointer every frame; the inner one does the
-   appearing, so the two transforms never fight and it cannot jump between
-   cards */
-.cursor-tag-in {
-  display: block;
-  margin: -15px 0 0 -27px;
-  padding: 0.55em 0.78em;
-  background: var(--on-room);
-  color: #0a0a0a;
-  opacity: 0;
-  transform: scale(0.6);
-  transform-origin: center;
-  transition: opacity 240ms var(--ease), transform 420ms var(--ease);
-}
-
-.cursor-tag-in.on {
-  opacity: 1;
-  transform: scale(1);
-}
-
-@media (hover: none) {
-  .cursor-tag {
-    display: none;
-  }
-}
-
 /* ---------- top bar ---------- */
 
 .elev-topbar {
@@ -1192,9 +1155,6 @@
   position: absolute;
 }
 
-.scene-root.entering .cursor-tag {
-  display: none;
-}
 
 /* ---- the layers, at their depths ---- */
 
