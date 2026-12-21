@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Elevation, { type Stage } from './components/Elevation';
 import Intro from './components/Intro';
+import Wisp from './components/Wisp';
 import { ambient } from './lib/ambient';
 import { lockScroll, unlockScroll } from './lib/useModal';
 
@@ -157,6 +158,7 @@ export default function App() {
         onSettled={land}
       />
       {showIntro && <Intro onEnter={onEnter} />}
+      <Wisp />
       {/* A plain wash of grain sits under the curtain from the first frame, so
           the scene is never seen without it; the blended grain only mounts once
           the page has landed flat, because blending over a full-screen layer in

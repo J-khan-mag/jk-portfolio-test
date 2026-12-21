@@ -1,0 +1,175 @@
+/* ============================================================
+   THE WISP
+   The pointer is a small light. A bright core, two motes in
+   orbit, and a wide soft glow that falls on the page around it.
+   Only where there is a real pointer; touch is left alone.
+   ============================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  html.wisp,
+  html.wisp * {
+    cursor: none !important;
+  }
+}
+
+.wisp-root {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.wisp-root.on {
+  opacity: 1;
+}
+
+.wisp-halo,
+.wisp-core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+/* the light it throws: wide, faint, and a step behind the hand */
+.wisp-halo span {
+  position: absolute;
+  left: -190px;
+  top: -190px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214, 232, 255, 0.13) 0%,
+    rgba(214, 232, 255, 0.07) 26%,
+    rgba(214, 232, 255, 0.025) 52%,
+    rgba(214, 232, 255, 0) 70%
+  );
+  transition: transform 520ms var(--ease), opacity 320ms ease;
+}
+
+.wisp-root.near .wisp-halo span {
+  transform: scale(1.18);
+}
+
+.wisp-root.down .wisp-halo span {
+  transform: scale(0.82);
+  opacity: 0.8;
+}
+
+/* the near glow, breathing */
+.wisp-glow {
+  position: absolute;
+  left: -27px;
+  top: -27px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(226, 240, 255, 0.55) 0%,
+    rgba(196, 222, 255, 0.22) 34%,
+    rgba(196, 222, 255, 0) 70%
+  );
+  animation: wispBreathe 2.8s ease-in-out infinite;
+  transition: transform 360ms var(--ease);
+}
+
+/* the core */
+.wisp-orb {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.95), 0 0 16px 4px rgba(190, 220, 255, 0.75),
+    0 0 34px 10px rgba(160, 205, 255, 0.35);
+  transition: transform 300ms var(--ease);
+}
+
+.wisp-root.near .wisp-orb {
+  transform: scale(1.5);
+}
+
+.wisp-root.near .wisp-glow {
+  transform: scale(1.35);
+}
+
+.wisp-root.down .wisp-orb {
+  transform: scale(0.7);
+}
+
+/* two motes, circling at their own pace */
+.wisp-mote {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #eaf4ff;
+  box-shadow: 0 0 6px 1px rgba(190, 220, 255, 0.9);
+}
+
+.wisp-mote.m1 {
+  animation: wispOrbit 2.6s linear infinite;
+}
+
+.wisp-mote.m2 {
+  width: 2px;
+  height: 2px;
+  left: -1px;
+  top: -1px;
+  opacity: 0.8;
+  animation: wispOrbit2 4.1s linear infinite;
+}
+
+@keyframes wispBreathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.14;
+  }
+}
+
+@keyframes wispOrbit {
+  from {
+    transform: rotate(0deg) translateX(15px);
+  }
+  to {
+    transform: rotate(360deg) translateX(15px);
+  }
+}
+
+@keyframes wispOrbit2 {
+  from {
+    transform: rotate(200deg) translateX(22px);
+  }
+  to {
+    transform: rotate(-160deg) translateX(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wisp-glow,
+  .wisp-mote {
+    animation: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .wisp-root {
+    display: none;
+  }
+}
