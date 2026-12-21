@@ -81,6 +81,14 @@ export default function ProjectPanel({
             <h2 className="panel-title">{project.title}</h2>
             <div className="panel-loc">{project.location}</div>
             <p className="panel-text">{project.text}</p>
+            {project.link && (
+              <a className="panel-link" href={project.link.href} target="_blank" rel="noreferrer noopener">
+                {project.link.label}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </a>
+            )}
 
             <dl className="meta-grid" style={{ marginTop: '2.2em' }}>
               <dt>Typology</dt>

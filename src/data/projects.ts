@@ -15,6 +15,8 @@ export type Project = {
   text: string;
   images: Img[];
   video?: Video;
+  /** a live thing the reader can open */
+  link?: { label: string; href: string };
 };
 
 export type Level = {
@@ -61,10 +63,10 @@ export const LEVELS: Level[] = [
   },
   {
     key: 'M',
-    name: 'Competitions & Experimental',
-    subtitle: 'Entries and open studies',
+    name: 'Competitions, Experimental & AI',
+    subtitle: 'Entries, open studies and AI tools',
     blurb:
-      'Work made to argue a point rather than to fill a brief — concept studies run for their own sake into form, section and light, alongside the competition record.',
+      'Work made to argue a point rather than to fill a brief — concept studies run for their own sake into form, section and light, the competition record, and the AI tools built to make the delivery side of the job faster.',
     cover: IMG['p45'][1],
   },
   {
@@ -630,6 +632,18 @@ export const PROJECTS: Project[] = [
     images: IMG['p53'],
   },
   // ────────────────────────────────  G  COMPETITIONS & EXPERIMENTAL  ────────────────────────────────
+  {
+    id: 'catalogue-library',
+    title: 'Catalogue Library',
+    location: 'Keturah, Dubai, UAE',
+    level: 'M',
+    typology: 'AI tool — materials & product library',
+    scope: ['Concept & build', 'AI-assisted search', 'Catalogue indexing', '360° interface'],
+    text:
+      'A searchable library of 3,142 supplier catalogues across 32 categories — lighting, sanitaryware, stone, hardware, joinery and the rest — built so a specification question is answered in seconds rather than an afternoon of folders. The shelves are entered through a 360° hall, every object in the room opening the category it stands for, with an AI assistant that searches across brands, materials and product codes.',
+    images: IMG['catalogue-library'],
+    link: { label: 'Open the library', href: 'https://keturah-products-directory.vercel.app/catalogues' },
+  },
   {
     id: 'great-hall',
     title: 'The Great Hall',

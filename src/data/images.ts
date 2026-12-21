@@ -256,4 +256,7 @@ export const IMG: Record<string, Img[]> = {
   "vid-hall": [
     { src: "/img/vid-hall.webp", sm: "/img/vid-hall@1200.webp", w: 1400, h: 788, blur: "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoUAAsAPu1kqk4ppaQiMAgBMB2JaQAAQQmwaZ3EcNgAAP7w36/tzbsTGLisT0wRfTONGaBOQYbDsAeoeLjAstA+svMfbsN9CpV3s/V6asWX5ClHAAA=" },
   ],
+  "catalogue-library": [
+    { src: "/img/catalogue-library.webp", sm: "/img/catalogue-library@1200.webp", w: 1548, h: 560, blur: "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUAAcAPu1iqU2ppaQiMAgBMB2JYwCdIE3J/gKIinfn+N4KB6ywAP3V+uuW0bxV3q47UcgexC5xVqKkIN8fDWggGQXBL5xK6eQHNqx1qTUdIzPJjHyQc1kcmn78zUsIAAA=" },
+  ],
 };
