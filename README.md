@@ -16,7 +16,8 @@ the top and descend:
 | **L3** | Built — completed and occupied |
 | **L2** | Design Development — concept to authority approval |
 | **L1** | Academic — thesis and studio work |
-| **M** | Competitions, Experimental & AI |
+| **AI** | The cloud level, above the roof — tools built with AI |
+| **M** | Competitions & Experimental |
 | **G** | The Record — profile, education, scope, tools |
 | **B1** | Basement — everything that isn't architecture |
 

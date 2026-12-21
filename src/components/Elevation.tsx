@@ -1,8 +1,9 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Figure from './Figure';
 import ProjectPanel from './ProjectPanel';
 import BuildingDiagram from './BuildingDiagram';
 import Basement from './Basement';
+import Cloud from './Cloud';
 import Practice from './Practice';
 import { AWARDS } from '../data/profile';
 import Mosaic from './Mosaic';
@@ -201,6 +202,11 @@ export default function Elevation({
   const [hovering, setHovering] = useState(false);
   const [hot, setHot] = useState<string | null>(null);
   const [through, setThrough] = useState<Record<string, number>>({});
+  // the cloud level above the roof: closed until someone goes up to it
+  const [cloudOpen, setCloudOpen] = useState(false);
+  const [cloudSeen, setCloudSeen] = useState(false);
+  const cloudRef = useRef<HTMLDivElement | null>(null);
+  const cloudH = useRef(0);
 
   const groupRefs = useRef(new Map<LevelKey, HTMLElement>());
   const sceneRootRef = useRef<HTMLDivElement>(null);
@@ -364,9 +370,41 @@ export default function Elevation({
   }, [live]);
 
   const goToLevel = useCallback((k: LevelKey) => {
+    if (k === 'AI') {
+      setCloudSeen(true);
+      setCloudOpen((open) => {
+        // already up there: just travel to it
+        if (open) window.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      });
+      return;
+    }
     const el = groupRefs.current.get(k);
     if (el) window.scrollTo({ top: el.offsetTop - 8, behavior: 'smooth' });
   }, []);
+
+  /* The cloud opens above everything else, so the page would lurch down by
+     its height. Hold the reader where they are, then rise to it — and give
+     the height back when it closes. */
+  useLayoutEffect(() => {
+    const el = cloudRef.current;
+    if (cloudOpen && el) {
+      const h = el.offsetHeight;
+      cloudH.current = h;
+      window.scrollTo(0, window.scrollY + h);
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    } else if (!cloudOpen && cloudH.current) {
+      window.scrollTo(0, Math.max(0, window.scrollY - cloudH.current));
+      cloudH.current = 0;
+    }
+  }, [cloudOpen]);
+
+  // back behind the curtain, the cloud is put away again
+  useEffect(() => {
+    if (entering) setCloudOpen(false);
+  }, [entering]);
+
+  const cloudEntries = useMemo(() => entries.filter((e) => e.p.level === 'AI'), [entries]);
 
   const openAt = useCallback((n: number) => setOpenIdx(n), []);
   const onCardEnter = useCallback((id: string) => {
@@ -459,7 +497,13 @@ export default function Elevation({
         <div className="elev-nav-inner">
           <div className="sr">Building elevation showing the group you are reading</div>
 
-          <BuildingDiagram active={active} hot={hot} progress={through} onPick={goToLevel} />
+          <BuildingDiagram
+            active={active}
+            hot={hot}
+            progress={through}
+            onPick={goToLevel}
+            cloudSeen={cloudSeen}
+          />
 
           <a className="nav-contact label" href="mailto:jehangirk94@gmail.com">
             jehangirk94@gmail.com
@@ -469,6 +513,25 @@ export default function Elevation({
 
       {/* ── content ── */}
       <main className="elev-main">
+        {/* the cloud level: always the first child, empty until opened */}
+        <div
+          className="cloud-wrap"
+          ref={(el) => {
+            cloudRef.current = el;
+            registerGroup('AI', cloudOpen ? el : null);
+          }}
+        >
+          {cloudOpen && (
+            <Cloud
+              entries={cloudEntries}
+              openAt={openAt}
+              onCardEnter={onCardEnter}
+              onCardLeave={onCardLeave}
+              onClose={() => setCloudOpen(false)}
+            />
+          )}
+        </div>
+
         <header className="elev-hero">
           <div className="elev-hero-in">
             <h1 className="lines">
@@ -484,7 +547,7 @@ export default function Elevation({
             </p>
             <div className="elev-hero-meta rise">
               {[
-                ['Projects', PROJECTS.length],
+                ['Projects', PROJECTS.filter((p) => p.level !== 'AI').length],
                 ['Built', PROJECTS.filter((p) => p.level === '+3').length],
                 ['On site now', PROJECTS.filter((p) => p.level === '+4').length],
                 ['Countries', 5],

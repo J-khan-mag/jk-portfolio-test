@@ -1229,17 +1229,17 @@
    transition. The forty-odd below are hidden anyway; giving them layers and
    transitions would cost the compositor for nothing. Cards are .rise too, so
    this has to outrank the reset below. */
-.scene-root.entering .elev-main > :nth-child(-n + 3) .grid > .card2 {
+.scene-root.entering .elev-main > :nth-child(-n + 4) .grid > .card2 {
   position: relative;
   transform: translateZ(calc(60px + 25px * var(--col, 0)));
 }
 
-.scene-root.entering :is(.elev-topbar, .elev-nav, .elev-main, .hero-plate-3d, .elev-main > :nth-child(-n + 3) .grid > .card2) {
+.scene-root.entering :is(.elev-topbar, .elev-nav, .elev-main, .hero-plate-3d, .elev-main > :nth-child(-n + 4) .grid > .card2) {
   will-change: transform;
 }
 
 /* every layer falls to the plane along with the camera */
-.scene-root.collapsing :is(.elev-topbar, .elev-nav, .hero-plate-3d, .elev-main > :nth-child(-n + 3) .grid > .card2) {
+.scene-root.collapsing :is(.elev-topbar, .elev-nav, .hero-plate-3d, .elev-main > :nth-child(-n + 4) .grid > .card2) {
   transform: translateZ(0);
   transition: transform 2400ms var(--glide);
 }
@@ -1248,7 +1248,7 @@
    pseudo-element that only ever changes opacity. A shadow that grows every
    frame repaints the whole layer every frame; fading a pre-painted one is
    free on the compositor. */
-.scene-root.entering :is(.elev-topbar, .elev-nav, .elev-main, .hero-plate-3d, .elev-main > :nth-child(-n + 3) .grid > .card2)::before {
+.scene-root.entering :is(.elev-topbar, .elev-nav, .elev-main, .hero-plate-3d, .elev-main > :nth-child(-n + 4) .grid > .card2)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1261,7 +1261,7 @@
   pointer-events: none;
 }
 
-.scene-root.collapsing :is(.elev-topbar, .elev-nav, .elev-main, .hero-plate-3d, .elev-main > :nth-child(-n + 3) .grid > .card2)::before {
+.scene-root.collapsing :is(.elev-topbar, .elev-nav, .elev-main, .hero-plate-3d, .elev-main > :nth-child(-n + 4) .grid > .card2)::before {
   opacity: 0;
   transition: opacity 2400ms var(--glide);
 }
@@ -1303,7 +1303,7 @@
 
 /* only the top of the sheet is ever in shot — hero and the first two
    floors — so the lower floors need not paint while it moves */
-.scene-root.entering .elev-main > :nth-child(n + 4) {
+.scene-root.entering .elev-main > :nth-child(n + 5) {
   visibility: hidden;
 }
 
@@ -1370,4 +1370,218 @@
 
 .panel-link:hover {
   border-color: var(--ink);
+}
+
+/* ============================================================
+   THE CLOUD LEVEL
+   Above the roof hangs a revision cloud — the mark a drawing
+   carries where something was added after the last issue. It is
+   not a storey; the lift does not go there. An arrow in the gap
+   keeps glancing up at it until someone has been.
+   ============================================================ */
+
+.bld-cloud {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: clamp(13px, 1.9vh, 19px) clamp(12px, 1.1vw, 16px);
+  text-align: left;
+}
+
+.bld-cloud-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bld-cloud-line path {
+  fill: rgba(237, 237, 234, 0);
+  stroke: rgba(237, 237, 234, 0.34);
+  stroke-width: 1;
+  transition: stroke 320ms var(--ease), fill 320ms var(--ease);
+}
+
+.bld-cloud:hover .bld-cloud-line path {
+  stroke: rgba(237, 237, 234, 0.6);
+}
+
+.bld-cloud.on .bld-cloud-line path {
+  stroke: rgba(237, 237, 234, 0.85);
+  fill: rgba(237, 237, 234, 0.06);
+}
+
+.bld-cloud:hover .bld-name,
+.bld-cloud.on .bld-name,
+.bld-cloud.on .bld-tag {
+  color: var(--on-room);
+}
+
+.bld-cloud.on .bld-count {
+  color: var(--on-room-2);
+}
+
+.bld-cloud.on .bld-sub {
+  max-height: 3em;
+  opacity: 1;
+  margin: -2px 0 0;
+}
+
+.bld-cloud.on .bld-datum-tick {
+  background: rgba(237, 237, 234, 0.75);
+}
+
+.bld-cloud.on .bld-datum-tick::after {
+  background: var(--on-room);
+  border-color: var(--on-room);
+}
+
+.bld-cloud:has(.win.hot) .bld-cloud-line path {
+  stroke: rgba(237, 237, 234, 0.7);
+}
+
+/* the lift stops at the roof */
+.bld.in-cloud .bld-car {
+  opacity: 0;
+}
+
+.bld-car {
+  transition: transform 620ms var(--ease), height 620ms var(--ease), opacity 320ms ease;
+}
+
+/* the gap between cloud and roof: a dashed leader, and the arrow */
+.bld-leader {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: clamp(26px, 3.6vh, 38px);
+  color: var(--on-room-2);
+}
+
+.bld-leader::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(237, 237, 234, 0.2);
+}
+
+.bld-hint {
+  position: relative;
+  background: #0a0a0a;
+  animation: lookUp 2.4s var(--ease) infinite;
+}
+
+/* once someone has been up, the arrow rests */
+.bld-leader.seen .bld-hint {
+  animation: none;
+  opacity: 0.4;
+}
+
+@keyframes lookUp {
+  0% {
+    transform: translateY(5px);
+    opacity: 0.12;
+  }
+  35% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: translateY(-5px);
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bld-hint {
+    animation: none;
+  }
+}
+
+/* ---- the level itself, above the hero ---- */
+
+.cloud-floor {
+  border-bottom: 1px solid rgba(237, 237, 234, 0.14);
+  padding-top: clamp(64px, 9vh, 104px);
+  padding-bottom: clamp(30px, 5vh, 60px);
+  animation: cloudIn 900ms var(--ease) both;
+}
+
+@keyframes cloudIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.cloud-down {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(30px, 5vh, 56px);
+  padding: 0.9em 1.2em;
+  border: 1px solid rgba(237, 237, 234, 0.22);
+  color: var(--on-room-2);
+  transition: background 300ms ease, color 300ms ease;
+}
+
+.cloud-down:hover {
+  background: var(--on-room);
+  color: #0a0a0a;
+}
+
+/* ---- narrow screens: the cloud is the first cell of the strip ---- */
+@media (max-width: 900px) {
+  .bld {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .bld-stack {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bld-cloud {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 12px 10px 13px;
+    border-right: 1px solid rgba(237, 237, 234, 0.2);
+  }
+
+  .bld-cloud-line,
+  .bld-cloud .bld-name,
+  .bld-leader::before {
+    display: none;
+  }
+
+  .bld-cloud.on {
+    background: rgba(237, 237, 234, 0.07);
+  }
+
+  .bld-leader {
+    flex: 0 0 auto;
+    height: auto;
+    width: 20px;
+    border-right: 1px solid rgba(237, 237, 234, 0.2);
+  }
+
+  .bld-hint {
+    background: none;
+    transform: rotate(-90deg);
+    animation: none;
+    opacity: 0.5;
+  }
 }

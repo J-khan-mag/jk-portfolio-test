@@ -1,6 +1,6 @@
 import { IMG, type Img } from './images';
 
-export type LevelKey = '+4' | '+3' | '+2' | '+1' | 'M' | 'G' | 'B1';
+export type LevelKey = 'AI' | '+4' | '+3' | '+2' | '+1' | 'M' | 'G' | 'B1';
 
 export type Video = { src: string; poster: Img };
 
@@ -63,10 +63,10 @@ export const LEVELS: Level[] = [
   },
   {
     key: 'M',
-    name: 'Competitions, Experimental & AI',
-    subtitle: 'Entries, open studies and AI tools',
+    name: 'Competitions & Experimental',
+    subtitle: 'Entries and open studies',
     blurb:
-      'Work made to argue a point rather than to fill a brief — concept studies run for their own sake into form, section and light, the competition record, and the AI tools built to make the delivery side of the job faster.',
+      'Work made to argue a point rather than to fill a brief — concept studies run for their own sake into form, section and light, alongside the competition record.',
     cover: IMG['p45'][1],
   },
   {
@@ -86,6 +86,17 @@ export const LEVELS: Level[] = [
     cover: IMG['p45'][0],
   },
 ];
+
+/** The cloud level. Not a storey of the building: it hangs above the roof. */
+export const CLOUD = {
+  key: 'AI' as LevelKey,
+  name: 'Artificial Intelligence',
+  /** how it is written on the elevation */
+  short: 'AI',
+  subtitle: 'Tools built with AI',
+  blurb:
+    'Above the roof, and not part of the building: working tools built with AI to take the slow parts out of design and delivery — models you can turn, libraries you can search, and a few things made purely because they could be. Each one opens live.',
+};
 
 export const PROJECTS: Project[] = [
   // ────────────────────────────────  +4  IN DEVELOPMENT  ────────────────────────────────
@@ -633,30 +644,6 @@ export const PROJECTS: Project[] = [
   },
   // ────────────────────────────────  G  COMPETITIONS & EXPERIMENTAL  ────────────────────────────────
   {
-    id: 'mep-systems-model',
-    title: 'Mansion MEP Systems Model',
-    location: 'Keturah Resort, Dubai, UAE',
-    level: 'M',
-    typology: 'AI tool — federated MEP model',
-    scope: ['Concept & build', 'Federated 3D model', 'System-by-system views', 'Drawing & standards index'],
-    text:
-      'The services of a mansion drawn as a skeleton: nine systems and 31,484 model elements — electrical, HVAC, drainage, fire fighting, water supply, ELV, pool, gas and security — lifted out of 103 drawing sheets into one model that can be turned, cut by level from basement to roof, and pulled apart floor by floor. The building fades away to leave only what runs inside its walls, so a clash or a routing question is seen in the round rather than hunted across sheets.',
-    images: IMG['mep-model'],
-    link: { label: 'Open the model', href: 'https://keturah-m02-bnqxu9ea2-jahangir-khans-projects-a4523c75.vercel.app/?m=m02' },
-  },
-  {
-    id: 'catalogue-library',
-    title: 'Catalogue Library',
-    location: 'Keturah, Dubai, UAE',
-    level: 'M',
-    typology: 'AI tool — materials & product library',
-    scope: ['Concept & build', 'AI-assisted search', 'Catalogue indexing', '360° interface'],
-    text:
-      'A searchable library of 3,142 supplier catalogues across 32 categories — lighting, sanitaryware, stone, hardware, joinery and the rest — built so a specification question is answered in seconds rather than an afternoon of folders. The shelves are entered through a 360° hall, every object in the room opening the category it stands for, with an AI assistant that searches across brands, materials and product codes.',
-    images: IMG['catalogue-library'],
-    link: { label: 'Open the library', href: 'https://keturah-products-directory.vercel.app/catalogues' },
-  },
-  {
     id: 'great-hall',
     title: 'The Great Hall',
     location: 'Concept scene',
@@ -734,6 +721,68 @@ export const PROJECTS: Project[] = [
     text:
       'A glazed room held between two housing blocks and kept warm enough to plant, so that the circulation everyone uses in winter is also the only green space they can reach without going outside. A study in whether shared space pays for its own heating.',
     images: IMG['comp-5'],
+  },
+  // ────────────────────────────────  AI  THE CLOUD LEVEL  ────────────────────────────────
+  // kept last, so the numbering of the building's own work never shifts
+  {
+    id: 'massing-studio',
+    title: 'Massing Studio',
+    location: 'Browser tool',
+    level: 'AI',
+    typology: 'AI tool — 3D massing & masterplanning',
+    scope: ['Concept & build', '3D massing', 'Live areas & heights', 'Sun & shadow study', 'PDF / image underlay'],
+    text:
+      'A massing tool that runs in the browser with nothing to install and no sign-in. Plots are drawn on a site, buildings pulled up from them floor by floor, and every height and area reads back live — a tower labelled G+35 at 132 m, a plot at 6,364 m². A CAD sheet, site plan or aerial can be laid underneath to trace over, the sun moved through the day to study shadow, and the whole scheme exported.',
+    images: IMG['massing-studio'],
+    link: { label: 'Open Massing Studio', href: 'https://massing-studio-3d.vercel.app/' },
+  },
+  {
+    id: 'mep-systems-model',
+    title: 'Mansion MEP Systems Model',
+    location: 'Keturah Resort, Dubai, UAE',
+    level: 'AI',
+    typology: 'AI tool — federated MEP model',
+    scope: ['Concept & build', 'Federated 3D model', 'System-by-system views', 'Drawing & standards index'],
+    text:
+      'The services of a mansion drawn as a skeleton: nine systems and 31,484 model elements — electrical, HVAC, drainage, fire fighting, water supply, ELV, pool, gas and security — lifted out of 103 drawing sheets into one model that can be turned, cut by level from basement to roof, and pulled apart floor by floor. The building fades away to leave only what runs inside its walls, so a clash or a routing question is seen in the round rather than hunted across sheets.',
+    images: IMG['mep-model'],
+    link: { label: 'Open the model', href: 'https://keturah-m02-bnqxu9ea2-jahangir-khans-projects-a4523c75.vercel.app/?m=m02' },
+  },
+  {
+    id: 'townhouse-model',
+    title: 'Keturah Townhouse Model',
+    location: 'Keturah Reserve, Dubai, UAE',
+    level: 'AI',
+    typology: 'AI tool — 3D material configurator',
+    scope: ['Concept & build', '3D model', 'Material options', 'Live quantities'],
+    text:
+      'The 4- and 5-bedroom townhouses as a model that can be turned, opened and re-dressed. Any stone from the project range can be applied to the cladding, walls or floors and the house re-renders with it, while the schedule alongside keeps count — 510.5 m² of stone cladding, each finish listed with its code, size and area as specified. A material decision is looked at on the building, with its quantity, instead of on a sample board.',
+    images: IMG['townhouse-model'],
+    link: { label: 'Open the model', href: 'https://keturah-th-3d.vercel.app/' },
+  },
+  {
+    id: 'catalogue-library',
+    title: 'Catalogue Library',
+    location: 'Keturah, Dubai, UAE',
+    level: 'AI',
+    typology: 'AI tool — materials & product library',
+    scope: ['Concept & build', 'AI-assisted search', 'Catalogue indexing', '360° interface'],
+    text:
+      'A searchable library of 3,142 supplier catalogues across 32 categories — lighting, sanitaryware, stone, hardware, joinery and the rest — built so a specification question is answered in seconds rather than an afternoon of folders. The shelves are entered through a 360° hall, every object in the room opening the category it stands for, with an AI assistant that searches across brands, materials and product codes.',
+    images: IMG['catalogue-library'],
+    link: { label: 'Open the library', href: 'https://keturah-products-directory.vercel.app/catalogues' },
+  },
+  {
+    id: 'gamekomio',
+    title: 'GameKomio',
+    location: 'Browser arcade',
+    level: 'AI',
+    typology: 'AI-built — browser games',
+    scope: ['Concept & build', 'Game design', 'Ten languages', 'No accounts, ads or tracking'],
+    text:
+      'A browser arcade of twenty-three small games, made on the side. No accounts, no downloads, no ads and no tracking — it runs in ten languages and keeps your progress on your own device. Nothing to do with buildings, and the clearest proof of what one person can now ship alone.',
+    images: IMG['komio'],
+    link: { label: 'Play at gamekomio.com', href: 'https://www.gamekomio.com/' },
   },
 ];
 

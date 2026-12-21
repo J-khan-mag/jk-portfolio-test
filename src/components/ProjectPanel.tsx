@@ -25,7 +25,8 @@ export default function ProjectPanel({
   const bodyRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   useModal(panelRef, zoom === null);
-  const level = LEVELS.find((l) => l.key === project.level);
+  const level =
+    project.level === 'AI' ? { name: 'Cloud level' } : LEVELS.find((l) => l.key === project.level);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

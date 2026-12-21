@@ -144,7 +144,7 @@ export default function Intro({ onEnter }: { onEnter: () => void }) {
         </div>
 
         <p className="intro-note">
-          {PROJECTS.length} projects across the United Arab Emirates, Pakistan, Turkey,
+          {PROJECTS.filter((p) => p.level !== 'AI').length} projects across the United Arab Emirates, Pakistan, Turkey,
           Portugal and the United States — from live construction on Dubai Creek back to
           the studio work it grew out of.
         </p>
