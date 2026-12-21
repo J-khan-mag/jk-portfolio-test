@@ -642,6 +642,7 @@ export const PROJECTS: Project[] = [
     text:
       'The services of a mansion drawn as a skeleton: nine systems and 31,484 model elements — electrical, HVAC, drainage, fire fighting, water supply, ELV, pool, gas and security — lifted out of 103 drawing sheets into one model that can be turned, cut by level from basement to roof, and pulled apart floor by floor. The building fades away to leave only what runs inside its walls, so a clash or a routing question is seen in the round rather than hunted across sheets.',
     images: IMG['mep-model'],
+    link: { label: 'Open the model', href: 'https://keturah-m02-bnqxu9ea2-jahangir-khans-projects-a4523c75.vercel.app/?m=m02' },
   },
   {
     id: 'catalogue-library',
